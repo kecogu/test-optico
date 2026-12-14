@@ -1,4 +1,4 @@
-const CACHE = 'test-optico-v5';
+const CACHE = 'test-optico-v6';
 const SHELL = ['./', 'index.html', 'questions.json', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
