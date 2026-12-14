@@ -1,0 +1,55 @@
+name: Compilar IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copiar la web y el icono dentro de la app
+        run: |
+          mkdir -p ios/TestOptico/www
+          cp index.html questions.json manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png ios/TestOptico/www/
+          cp icon-1024.png ios/TestOptico/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+
+      - name: Generar el proyecto de Xcode
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Compilar (sin firmar)
+        run: |
+          cd ios
+          xcodebuild -project TestOptico.xcodeproj -scheme TestOptico \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Empaquetar el .ipa
+        run: |
+          mkdir -p Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/TestOptico.app Payload/
+          zip -qr TestOptico.ipa Payload
+          ls -la TestOptico.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TestOptico-ipa
+          path: TestOptico.ipa
+
+      - name: Publicar en Releases (última versión)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ipa-latest
+          name: Test Óptico (.ipa)
+          body: App sin firmar. Instálala con Sideloadly o AltStore usando tu Apple ID.
+          files: TestOptico.ipa
+          make_latest: true
