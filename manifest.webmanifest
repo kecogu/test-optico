@@ -1,0 +1,16 @@
+{
+  "name": "Test Óptico-Optometrista",
+  "short_name": "Test Óptico",
+  "description": "Practica exámenes tipo test de la oposición de óptico-optometrista.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc4de",
+  "theme_color": "#ffc4de",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

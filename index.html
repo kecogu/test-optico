@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test Óptico-Optometrista</title>
+<meta name="description" content="Practica exámenes tipo test de la oposición de óptico-optometrista con preguntas de exámenes oficiales y diagnóstico por temas.">
+<meta name="theme-color" content="#ffc4de">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Test Óptico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffafd,#160f14);--card:light-dark(#fff,#191d24);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#5d636d,#9aa2ae);--line:light-dark(#dcdad3,#2b313b);--brand:light-dark(#ffc4de,#6b2c4d);--onbrand:light-dark(#3d1430,#ffe8f3);--blue:light-dark(#c03a7a,#ff9fcb);--blueSoft:light-dark(#fff0f7,#32182a);--acc:light-dark(#6a2bd9,#b99bff);--ok:light-dark(#0f7a4a,#4fd197);--okSoft:light-dark(#e2f4ea,#123526);--mid:light-dark(#a35d00,#ffb547);--midSoft:light-dark(#fdf0dc,#3a2a10);--bad:light-dark(#c42b1c,#ff6b5e);--badSoft:light-dark(#fbe6e3,#3c1a17)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:0 18px;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+.pri{background:var(--brand);color:var(--onbrand)}.sec{background:var(--blueSoft);color:var(--blue)}.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.hide{display:none!important}
+.note{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500;padding:6px 14px;min-height:40px;border-radius:999px;text-align:left;line-height:1.25}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.chip b{font-weight:600;opacity:.7;margin-left:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--brand);color:var(--onbrand);padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+header img{width:34px;height:34px;border-radius:9px}
+header h1{font-size:18px;font-weight:800;flex:1}
+header nav{display:flex;gap:4px;overflow-x:auto}
+header nav button{background:transparent;color:inherit;opacity:.75;padding:0 12px;min-height:40px;white-space:nowrap}
+header nav button[aria-current=true]{background:rgba(255,255,255,.55);opacity:1}
+@media(max-width:560px){header nav{width:100%}header nav button{flex:1;padding:0 6px;font-size:14px}}
+</style>
+<header><div class="wrap">
+  <img src="icon-192.png" alt="">
+  <h1>Test Óptico-Optometrista</h1>
+  <nav>
+    <button data-v="inicio" aria-current="true">Nuevo test</button>
+    <button data-v="stats">Mis temas</button>
+    <button data-v="banco">Mis preguntas</button>
+  </nav>
+</div></header>
+
+<style>
+#inicio{padding-block:22px 48px}
+.hero h2{font-size:clamp(28px,5vw,44px);font-weight:800}
+.hero p{color:var(--mute);margin:10px 0 20px;max-width:62ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px)}
+.panel h3{font-size:17px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.panel h3 button{min-height:32px;padding:0 10px;font-size:13px}
+.row{margin-bottom:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+select{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.mode{text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 16px;font-weight:400}
+.mode strong{display:block;font-family:Archivo,system-ui,sans-serif;font-size:17px}
+.mode span{color:var(--mute);font-size:14px}
+.mode[aria-pressed=true]{border-color:var(--blue);background:var(--blueSoft)}
+.go{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.go .big{font-size:17px;padding:0 28px;min-height:54px}
+.hb{display:flex;gap:6px;flex-wrap:wrap}.hb button{min-height:34px;padding:0 10px;font-size:13px}
+.grp{border-top:1px solid var(--line);padding:10px 0}
+.gh{display:flex;align-items:center;gap:10px;width:100%;background:transparent;padding:0;min-height:40px;text-align:left;font-family:Archivo,system-ui,sans-serif;font-size:16px;font-weight:700}
+.gh i{width:22px;height:22px;flex:none;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;line-height:1}
+.gh i.all{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}.gh i.some{border-color:var(--brand);background:var(--blueSoft);color:var(--blue)}
+.gh small{margin-left:auto;font:500 13px Inter,system-ui,sans-serif;color:var(--mute)}
+.grp .chips{margin-top:8px}
+.chip .tn{font-weight:700;margin-right:6px}
+.chip:disabled{opacity:.5}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.prog h3{font-size:17px;margin-bottom:2px}.prog .big{font:800 30px/1.1 Archivo,system-ui,sans-serif}
+.prog .lead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}.prog .lead span{color:var(--mute);font-size:14px}
+.sbar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:light-dark(#f1eef0,#22202a);margin-bottom:8px}
+.sbar u{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c);vertical-align:-1px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.pend{background:light-dark(#f1ebff,#241d33);border-radius:18px;padding:16px}
+.pend h3{font-size:18px;margin-bottom:2px;color:light-dark(#6a4fa3,#cdb9ff)}.pend>p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.pend .chips{margin-bottom:12px}.pend .chip{background:light-dark(#fff,#2e2640);border-color:transparent;cursor:default;font-size:15px;min-height:36px;padding:4px 12px}
+.pend .chip b{opacity:.6}.pend .off{font-size:13px;color:var(--mute);margin:10px 0 0}
+.weak{margin-bottom:18px;background:var(--badSoft);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.weak p{margin:0;flex:1;min-width:200px}
+</style>
+<main id="inicio" class="wrap view">
+  <div class="hero">
+    <h2>Entrena con exámenes reales</h2>
+    <p>Preguntas de exámenes oficiales de óptico-optometrista con su plantilla de respuestas, organizadas por los 39 temas del Consejo. Elige un tema, varios o todo el temario; al acabar te digo qué temas controlas, cuáles repasar y cuáles no.</p>
+  </div>
+  <div id="progStart" style="margin-bottom:18px"></div>
+  <div class="weak hide" id="weakBox"><p id="weakTxt"></p><button class="pri" id="weakGo">Practicar esos temas</button></div>
+  <section class="panel">
+    <div class="row">
+      <h3>Temas que entran <span class="hb"><button class="ghost" id="allT">Todo el temario</button><button class="ghost" id="noneT">Ninguno</button></span></h3>
+      <p class="note" id="selInfo" style="margin:0 0 10px"></p>
+      <div id="topics"></div>
+    </div>
+    <div class="row">
+      <h3>De qué exámenes <span class="hb"><button class="ghost" id="allS">Todos / ninguno</button></span></h3>
+      <div class="chips" id="sources"></div>
+    </div>
+    <div class="row grid3">
+      <label class="f">Número de preguntas<select id="nq"><option>10</option><option selected>25</option><option>50</option><option>100</option><option value="0">Todas</option></select></label>
+      <label class="f">Penalización por fallo<select id="pen"><option value="0">Sin penalización</option><option value="0.3333" selected>3 fallos restan 1 acierto</option><option value="0.25">4 fallos restan 1 acierto</option></select></label>
+      <label class="f">Legislación de otras comunidades<select id="aut"><option value="no" selected>No incluir (preparo Madrid)</option><option value="si">Incluir</option></select></label>
+      <label class="f">Qué preguntas<select id="src"><option value="all">Todas</option><option value="fails">Solo las que he fallado</option><option value="new">Solo las que no he hecho</option></select></label>
+    </div>
+    <div class="row">
+      <h3>Modo</h3>
+      <div class="modes">
+        <button class="mode" data-m="practica" aria-pressed="true"><strong>Práctica</strong><span>Corrección al momento tras cada pregunta.</span></button>
+        <button class="mode" data-m="simulacro" aria-pressed="false"><strong>Simulacro</strong><span>Cronómetro (1 min por pregunta) y nota al final.</span></button>
+      </div>
+    </div>
+    <div class="go">
+      <button class="pri big" id="start" disabled>Cargando preguntas…</button>
+      <span class="note" id="avail"></span>
+    </div>
+  </section>
+  <p class="note" style="margin-top:14px" id="srcNote"></p>
+</main>
+
+<style>
+#quiz{padding-block:16px 40px}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qtop .n{font-family:Archivo,system-ui,sans-serif;font-weight:700}
+.tag{background:var(--blueSoft);color:var(--blue);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.timer{margin-left:auto;font:700 20px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,30px)}
+.qcard h2{font-size:clamp(18px,2.8vw,24px);font-weight:700;margin-bottom:18px;line-height:1.35}
+.qsrc{font-size:13px;color:var(--mute);margin:-8px 0 14px}
+.autb{display:inline-block;background:light-dark(#fff3c7,#3a3218);color:light-dark(#86650a,#ffe08a);border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600;margin:-6px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 14px;font-weight:500;line-height:1.4}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font:700 14px Archivo,system-ui,sans-serif}
+.opt.sel{border-color:var(--blue);background:var(--blueSoft)}
+.opt.ok{border-color:var(--ok);background:var(--okSoft)}
+.opt.bad{border-color:var(--bad);background:var(--badSoft)}
+.expl{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--blueSoft);font-size:15px}
+.expl b{display:block;margin-bottom:2px}
+.qnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.qnav .sp{flex:1}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots button{min-height:34px;width:38px;padding:0;font-size:13px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.dots button.a{background:var(--blueSoft);color:var(--blue);border-color:var(--blue)}
+.dots button.cur{outline:2px solid var(--acc)}
+@media(max-width:560px){.qnav button{flex:1}.qnav .sp{display:none}.qnav #next{flex-basis:100%}}
+</style>
+<main id="quiz" class="wrap view hide">
+  <div class="qtop"><span class="n" id="qn"></span><span class="tag" id="qt"></span><span class="timer" id="timer"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="qcard">
+    <h2 id="qq"></h2>
+    <p class="qsrc" id="qs"></p>
+    <p class="autb hide" id="qa"></p>
+    <div class="opts" id="qo"></div>
+    <div class="expl hide" id="qe"></div>
+  </div>
+  <div class="qnav">
+    <button class="ghost" id="prev">Anterior</button>
+    <button class="ghost" id="blank">En blanco</button>
+    <span class="sp"></span>
+    <button class="ghost" id="quit">Terminar</button>
+    <button class="pri" id="next">Siguiente</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</main>
+
+<style>
+#res{padding-block:22px 48px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--brand);color:var(--onbrand);border-radius:20px;padding:clamp(18px,4vw,32px);margin-bottom:22px}
+.score .big{font:800 clamp(64px,13vw,104px)/1 Archivo,system-ui,sans-serif}
+.score .big small{font-size:.35em;opacity:.75}
+.score h2{font-size:clamp(22px,3.5vw,32px);margin-bottom:10px}
+.tally{display:flex;gap:8px;flex-wrap:wrap}
+.tally span{background:rgba(255,255,255,.5);border-radius:10px;padding:6px 11px;font-weight:600;font-size:15px}
+@media(max-width:560px){.score{grid-template-columns:1fr}}
+.diag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.col{border-radius:18px;padding:14px 16px;background:var(--cs);border:0}
+.col h3{font-size:18px;color:var(--c);margin-bottom:2px}
+.col>p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.col.bad{--c:light-dark(#a8424a,#ffb3b3);--cs:light-dark(#ffe1e1,#3a1f23);--cb:light-dark(#f2a3a3,#c96b72)}
+.col.mid{--c:light-dark(#86650a,#ffe08a);--cs:light-dark(#fff3c7,#3a3218);--cb:light-dark(#f0d272,#c9a742)}
+.col.ok{--c:light-dark(#2f7a4c,#9fe0b5);--cs:light-dark(#dcf3e3,#1b3426);--cb:light-dark(#9fd8b0,#5fae7c)}
+.col.nd{grid-column:1/-1;--c:var(--mute);--cs:light-dark(#f1eef0,#22202a);--cb:light-dark(#c9c4c8,#6b6670)}
+.bk{padding:10px 0;border-top:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.bk b{display:block;font-size:15px;line-height:1.3}
+.bk span{font-size:13px;color:light-dark(#6b5d66,#b9adb5)}
+.bk .m{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bk .m i{flex:1;height:8px;border-radius:4px;background:light-dark(rgba(255,255,255,.85),rgba(0,0,0,.3));overflow:hidden}
+.bk .m i u{display:block;height:100%;border-radius:4px;background:var(--cb)}
+.bk .m em{font-style:normal;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.empty{font-size:14px;color:var(--mute);padding:8px 0}
+@media(max-width:760px){.diag{grid-template-columns:1fr}}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.rv .h{display:flex;gap:10px;align-items:baseline}
+.st{flex:none;font:700 13px Archivo,system-ui,sans-serif;padding:2px 8px;border-radius:6px}
+.st.ok{background:var(--okSoft);color:var(--ok)}.st.bad{background:var(--badSoft);color:var(--bad)}.st.bl{background:var(--line);color:var(--mute)}
+.rv p{margin:6px 0 0;font-size:15px}
+.mute{color:var(--mute)}
+</style>
+<main id="res" class="wrap view hide">
+  <div class="score">
+    <div class="big" id="rNote"></div>
+    <div>
+      <h2 id="rMsg"></h2>
+      <div class="tally" id="rTally"></div>
+    </div>
+  </div>
+  <div id="progRes" style="margin-bottom:22px"></div>
+  <h2 style="font-size:24px;margin-bottom:4px">Tu diagnóstico por temas</h2>
+  <p class="note" style="margin:0 0 12px">Según tus últimas 20 respuestas de cada tema (incluido este test). Controlado: 80 % o más · Repasar: 50–79 % · No lo controlas: menos del 50 %.</p>
+  <div class="diag" id="rDiag"></div>
+  <div id="pendRes" style="margin:6px 0 16px"></div>
+  <div class="go" style="margin:6px 0 28px"><button class="pri" id="rWeak">Practicar lo que no controlo</button><button class="sec" id="again">Repetir las falladas</button><button class="ghost" id="home">Nuevo test</button></div>
+  <h3 style="font-size:20px;margin-bottom:10px">Revisión de preguntas</h3>
+  <div class="chips" id="rFilt" style="margin-bottom:12px"></div>
+  <div id="rList"></div>
+</main>
+
+<style>
+#stats{padding-block:22px 48px}
+#stats h2{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 24px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:800 32px/1.1 Archivo,system-ui,sans-serif;color:var(--blue)}
+.kpi span{color:var(--mute);font-size:14px}
+.hist .h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+</style>
+<main id="stats" class="wrap view hide">
+  <h2>Mis temas</h2>
+  <p class="note">Tu progreso se guarda en este iPhone, dentro de la app.</p>
+  <div class="kpis" id="kpis"></div>
+  <div id="progStats" style="margin-bottom:22px"></div>
+  <div id="pendStats" style="margin-bottom:22px"></div>
+  <div class="diag" id="sDiag"></div>
+  <div class="go" style="margin:6px 0 28px"><button class="pri" id="sWeak">Practicar lo que no controlo</button></div>
+  <div class="hist"><h3 style="font-size:20px;margin-bottom:6px">Últimos tests</h3><div id="hist"></div></div>
+  <div class="go" style="margin-top:24px"><button class="ghost" id="reset">Borrar progreso</button><span class="note" id="resetMsg"></span></div>
+</main>
+
+<style>
+#banco{padding-block:22px 48px}
+#banco h2{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-top:16px}
+textarea{width:100%;min-height:300px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card);font:16px/1.5 ui-monospace,Menlo,monospace}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;margin:0}
+.mine .it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mine .it span{flex:1}
+.mine .it button{min-height:36px;padding:0 12px;font-size:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<main id="banco" class="wrap view hide">
+  <h2>Mis preguntas</h2>
+  <p class="note">Pega preguntas tuyas. Sepáralas con una línea en blanco y marca la correcta con un asterisco *.</p>
+  <div class="cols">
+    <div>
+      <textarea id="imp" spellcheck="false" placeholder="Tema: 12
+¿Qué mide el Dk/t de una lente de contacto?
+a) La permeabilidad del material
+b) La transmisibilidad al oxígeno de la lente *
+c) El contenido en agua
+d) La humectabilidad
+Explicación: Dk es del material; Dk/t depende del espesor."></textarea>
+      <div class="go" style="margin-top:12px"><button class="pri" id="addQ">Añadir preguntas</button><button class="sec" id="copyQ">Copiar mis preguntas</button></div>
+      <p id="impMsg" role="status" style="font-weight:600"></p>
+    </div>
+    <div>
+      <h3 style="font-size:17px;margin-bottom:8px">Formato</h3>
+<pre>Tema: 8
+Enunciado de la pregunta
+a) opción
+b) opción correcta *
+c) opción
+d) opción
+Explicación: opcional</pre>
+      <p class="note">«Tema» es opcional: pon el número (por ejemplo 8) o «común» para legislación, y la pregunta contará para ese tema.</p>
+      <h3 style="font-size:17px;margin:18px 0 4px">Añadidas (<span id="nMine">0</span>)</h3>
+      <div class="mine" id="mine"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L='ABCDEF';
+const KEY='opoOO.v2';
+let S={fails:{},seen:{},tem:{},custom:[],hist:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!S.tem)S.tem={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+let DB={temas:[],blocks:[],sources:{},q:[]},TN={},TB={};
+const MINE='Mis preguntas';
+const all=()=>DB.q.concat(S.custom.map(c=>({...c,s:MINE,m:c.m??-1})));
+const tname=m=>m===-1?'Mis preguntas sin tema':m===0?'Temario común':`Tema ${m} · ${TN[m]}`;
+const tshort=m=>m===-1?'Sin tema':m===0?'Común':`Tema ${m}`;
+let selT=new Set(),selS=new Set(),mode='practica';
+
+fetch('questions.json').then(r=>r.json()).then(d=>{
+  DB=d;d.temas.forEach(([n,t,b])=>{TN[n]=t;TB[n]=b});
+  selT=new Set(d.temas.map(t=>t[0]).concat(-1));selS=new Set(Object.keys(d.sources).concat(MINE));
+  $('srcNote').textContent='Respuestas oficiales: Murcia 2023, Valencia 2023 y Extremadura 2025 (definitivas) y Aragón 2023 (provisional). País Vasco común: respuestas de UGT, no oficiales. País Vasco específica y «Banco de repaso»: respuestas propuestas por Claude. Se han quitado las anuladas, las que necesitaban imagen y las dudosas.';
+  renderStart();
+}).catch(()=>{$('start').textContent='Sin conexión: abre la app con internet una vez'});
+
+const temaList=()=>DB.temas.map(t=>t[0]).concat(S.custom.some(c=>(c.m??-1)===-1)?[-1]:[]);
+function cnt(){const m={},s={},inc=$('aut').value==='si';all().forEach(q=>{if(q.aut&&!inc)return;if(selS.has(q.s))m[q.m]=(m[q.m]||0)+1;s[q.s]=(s[q.s]||0)+1});return{m,s}}
+function renderStart(){
+  const {m,s}=cnt();
+  const groups=DB.blocks.map(([b,bn])=>[b,bn,DB.temas.filter(t=>t[2]===b).map(t=>t[0])]);
+  if(temaList().includes(-1))groups.push(['mine',MINE,[-1]]);
+  $('topics').innerHTML=groups.map(([b,bn,ts])=>{
+    const on=ts.filter(t=>selT.has(t)&&m[t]).length,av=ts.filter(t=>m[t]).length;
+    const st=!on?'':on===av?'all':'some';
+    return `<div class="grp"><button class="gh" data-b="${b}"><i class="${st}">${st==='all'?'✓':st==='some'?'–':''}</i>${esc(bn)}<small>${on}/${av}</small></button><div class="chips">${ts.map(t=>
+      `<button class="chip" data-t="${t}" aria-pressed="${selT.has(t)&&!!m[t]}" ${m[t]?'':'disabled'}><span class="tn">${t>0?t:t===0?'C':'·'}</span>${esc(t>0?TN[t]:t===0?'Legislación y organización':'Sin tema')}<b>${m[t]||'sin preguntas aún'}</b></button>`).join('')}</div></div>`}).join('');
+  $('sources').innerHTML=Object.keys(s).map(x=>`<button class="chip" data-s="${esc(x)}" aria-pressed="${selS.has(x)}">${esc(x)}<b>${s[x]}</b></button>`).join('');
+  const chosen=temaList().filter(t=>selT.has(t)&&m[t]);
+  $('selInfo').textContent=chosen.length===temaList().filter(t=>m[t]).length?'Todo el temario seleccionado.':chosen.length?'Entran: '+chosen.map(tshort).join(', ')+'.':'Elige al menos un tema.';
+  avail();weakBox();$('progStart').innerHTML=progHTML();
+}
+function pool(){
+  const src=$('src').value;
+  return all().filter(q=>selT.has(q.m)&&selS.has(q.s)&&(!q.aut||$('aut').value==='si')&&(src==='all'||(src==='fails'&&S.fails[q.id])||(src==='new'&&!S.seen[q.id])));
+}
+function avail(){const n=pool().length;$('avail').textContent=n?`${n} preguntas con esta selección`:'No hay preguntas con esta selección';$('start').disabled=!n;$('start').textContent='Empezar test'}
+$('topics').addEventListener('click',e=>{
+  const c=e.target.closest('[data-t]');
+  if(c){const t=+c.dataset.t;selT.has(t)?selT.delete(t):selT.add(t);return renderStart()}
+  const g=e.target.closest('[data-b]');if(!g)return;
+  const b=g.dataset.b,ts=b==='mine'?[-1]:DB.temas.filter(t=>t[2]===b).map(t=>t[0]);
+  const allOn=ts.every(t=>selT.has(t));ts.forEach(t=>allOn?selT.delete(t):selT.add(t));renderStart();
+});
+$('sources').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;selS.has(s)?selS.delete(s):selS.add(s);renderStart()});
+$('allT').addEventListener('click',()=>{selT=new Set(temaList());renderStart()});
+$('noneT').addEventListener('click',()=>{selT=new Set();renderStart()});
+$('allS').addEventListener('click',()=>{const ks=Object.keys(cnt().s);selS=ks.every(k=>selS.has(k))?new Set():new Set(ks);renderStart()});
+$('src').addEventListener('change',avail);$('aut').addEventListener('change',renderStart);
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+
+/* ---------- diagnóstico ---------- */
+function mastery(k){const h=S.tem[k]||[];return{n:h.length,p:h.length?Math.round(h.reduce((a,b)=>a+b,0)/h.length*100):0}}
+function level(m){return m.n===0?'none':m.n<4?'nd':m.p>=80?'ok':m.p>=50?'mid':'bad'}
+const realTemas=()=>DB.temas.map(t=>t[0]);
+function weakTemas(){return realTemas().filter(k=>['bad','mid'].includes(level(mastery(k)))).sort((a,b)=>mastery(a).p-mastery(b).p)}
+const COL={ok:'light-dark(#9fd8b0,#5fae7c)',mid:'light-dark(#f0d272,#c9a742)',bad:'light-dark(#f2a3a3,#c96b72)',nd:'light-dark(#d9d2d6,#6b6670)'};
+function progHTML(){
+  const ts=realTemas(),c={ok:0,mid:0,bad:0,nd:0,none:0};ts.forEach(t=>c[level(mastery(t))]++);
+  const N=ts.length,pct=Math.round(c.ok/N*100);
+  const qs=DB.q.concat(S.custom),seen=qs.filter(q=>S.seen[q.id]).length,fail=qs.filter(q=>S.fails[q.id]).length,okq=seen-fail,Q=qs.length;
+  const bar=(parts,tot)=>`<div class="sbar">${parts.map(([v,col])=>v?`<u style="width:${v/tot*100}%;background:${col}"></u>`:'').join('')}</div>`;
+  return `<div class="pgrid"><section class="prog"><h3>Temario que controlas</h3><div class="lead"><span class="big">${pct} %</span><span>${c.ok} de ${N} temas controlados</span></div>
+  ${bar([[c.ok,COL.ok],[c.mid,COL.mid],[c.bad,COL.bad],[c.nd,COL.nd]],N)}
+  <div class="leg"><span style="--c:${COL.ok}">Controlados ${c.ok}</span><span style="--c:${COL.mid}">Repasar ${c.mid}</span><span style="--c:${COL.bad}">No controlas ${c.bad}</span><span style="--c:${COL.nd}">Pocos datos ${c.nd}</span><span style="--c:transparent;opacity:.8">Sin practicar ${c.none}</span></div></section>
+  <section class="prog"><h3>Preguntas del banco</h3><div class="lead"><span class="big">${Q?Math.round(okq/Q*100):0} %</span><span>${okq} de ${Q} acertadas la última vez</span></div>
+  ${bar([[okq,COL.ok],[fail,COL.bad]],Q)}
+  <div class="leg"><span style="--c:${COL.ok}">Acertadas ${okq}</span><span style="--c:${COL.bad}">Por repasar ${fail}</span><span style="--c:transparent">Sin hacer ${Q-seen}</span></div></section></div>`;
+}
+function diagHTML(now){
+  const cols={bad:['No lo controlas','Estudia el tema antes de volver a hacer test.'],mid:['Repasar','Lo tienes a medias: haz test de estos temas.'],ok:['Aprendido / controlado','Mantenlo con algún test de vez en cuando.'],nd:['Pocos datos','Menos de 4 respuestas: haz más preguntas.']};
+  const g={bad:[],mid:[],ok:[],nd:[]};
+  realTemas().forEach(k=>{const lv=level(mastery(k));if(lv==='none')return;if(now&&!now[k]&&lv==='nd')return;g[lv].push(k)});
+  const order=['bad','mid','ok'];if(g.nd.length)order.push('nd');
+  return order.map(c=>`<section class="col ${c}"><h3>${cols[c][0]}</h3><p>${cols[c][1]}</p>${g[c].length?g[c].map(k=>{const m=mastery(k),t=now&&now[k];
+    return `<div class="bk"><b>${esc(tname(k))}</b><span>${m.n} respuestas${t?` · en este test ${t.ok}/${t.n}`:''}</span><div class="m"><i><u style="width:${m.p}%"></u></i><em>${m.p} %</em></div></div>`}).join(''):'<div class="empty">Ningún tema aquí.</div>'}</section>`).join('');
+}
+function pendHTML(){
+  const c=cnt().m,ts=temaList().filter(t=>t>=0);
+  const pend=ts.filter(t=>c[t]&&!(S.tem[t]||[]).length),none=ts.filter(t=>!c[t]);
+  if(!pend.length&&!none.length)return '';
+  return `<section class="pend"><h3>Temas que aún no has practicado</h3><p>${pend.length?`Te quedan ${pend.length} de ${ts.length-none.length} temas con preguntas sin ningún test.`:'¡Has hecho test de todos los temas que tienen preguntas!'}</p>
+  ${pend.length?`<div class="chips">${pend.map(t=>`<span class="chip"><span class="tn">${t?t:'C'}</span>${esc(t?TN[t]:'Temario común')}<b>${c[t]}</b></span>`).join('')}</div><button class="pri" data-pend>Hacer test de estos temas</button>`:''}
+  ${none.length?`<p class="off">Sin preguntas todavía: ${none.map(t=>'Tema '+t).join(', ')}.</p>`:''}</section>`;
+}
+function practicePend(){
+  const c=cnt().m,pend=temaList().filter(t=>t>=0&&c[t]&&!(S.tem[t]||[]).length);
+  if(!pend.length)return;selT=new Set(pend);selS=new Set(Object.keys(cnt().s));$('src').value='all';renderStart();show('inicio');start(pool());
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-pend]'))practicePend()});
+function weakBox(){const w=weakTemas().filter(k=>level(mastery(k))==='bad');$('weakBox').classList.toggle('hide',!w.length);if(w.length)$('weakTxt').textContent='No controlas todavía: '+w.map(tshort).join(', ')+'.'}
+function practiceWeak(){
+  let w=weakTemas();const b=w.filter(k=>level(mastery(k))==='bad');if(b.length)w=b;
+  if(!w.length)return;selT=new Set(w);selS=new Set(Object.keys(cnt().s));$('src').value='all';renderStart();show('inicio');start(pool());
+}
+['weakGo','rWeak','sWeak'].forEach(id=>$(id).addEventListener('click',practiceWeak));
+
+/* ---------- vistas ---------- */
+let Q=null,tick=null;
+function show(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hide',x.id!==v));
+  document.querySelectorAll('header nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v||((v==='quiz'||v==='res')&&b.dataset.v==='inicio')));
+  if(v==='stats')renderStats();if(v==='banco')renderMine();if(v==='inicio'&&DB.q.length)renderStart();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('header nav button').forEach(b=>b.addEventListener('click',()=>{
+  if(Q&&!Q.done&&!$('quiz').classList.contains('hide')&&!quitArm())return;show(b.dataset.v)}));
+
+function start(list){
+  if(!list.length)return;
+  const n=+$('nq').value;let qs=shuf(list);if(n)qs=qs.slice(0,n);
+  qs=qs.map(q=>{const idx=shuf(q.o.map((_,i)=>i));return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}});
+  Q={qs,ans:qs.map(()=>null),lock:qs.map(()=>false),i:0,mode,pen:+$('pen').value,done:false,end:mode==='simulacro'?Date.now()+qs.length*60000:0};
+  clearInterval(tick);if(Q.end){tick=setInterval(timer,500);timer()}else $('timer').textContent='';
+  show('quiz');drawQ();
+}
+$('start').addEventListener('click',()=>start(pool()));
+function timer(){const left=Math.max(0,Q.end-Date.now());$('timer').textContent=`${Math.floor(left/60000)}:${String(Math.floor(left%60000/1000)).padStart(2,'0')}`;$('timer').classList.toggle('low',left<60000);if(!left)finish()}
+function drawQ(){
+  const q=Q.qs[Q.i],a=Q.ans[Q.i],rev=Q.mode==='practica'&&Q.lock[Q.i];
+  $('qn').textContent=`${Q.i+1} / ${Q.qs.length}`;$('qt').textContent=tshort(q.m);
+  $('qq').textContent=q.q;$('qs').textContent=q.s+(q.n?` · pregunta ${q.n}`:'');$('qa').classList.toggle('hide',!q.aut);if(q.aut)$('qa').textContent=`Legislación autonómica: ${q.aut}. No entra si preparas Madrid.`;
+  $('qo').innerHTML=q.o.map((o,i)=>{let c='opt';if(rev){if(i===q.a)c+=' ok';else if(i===a)c+=' bad'}else if(i===a)c+=' sel';
+    return `<button class="${c}" data-i="${i}" ${rev?'disabled':''}><span class="k">${L[i]}</span><span>${esc(o)}</span></button>`}).join('');
+  const ex=$('qe');
+  if(rev){ex.classList.remove('hide');const ok=a===q.a;
+    ex.innerHTML=`<b style="color:var(${ok?'--ok':'--bad'})">${ok?'Correcta':a===null?'En blanco':'Incorrecta'} · respuesta ${L[q.a]}</b>${q.e?esc(q.e):q.s===MINE?'':'Respuesta según la plantilla oficial del examen.'}`}
+  else ex.classList.add('hide');
+  $('prog').style.width=(Q.ans.filter(x=>x!==null).length/Q.qs.length*100)+'%';
+  $('prev').disabled=Q.i===0;$('next').textContent=Q.i===Q.qs.length-1?'Corregir':'Siguiente';
+  $('blank').classList.toggle('hide',rev);
+  $('dots').innerHTML=Q.qs.map((_,i)=>`<button class="${Q.ans[i]!==null?'a':''} ${i===Q.i?'cur':''}" data-j="${i}" aria-label="Pregunta ${i+1}">${i+1}</button>`).join('');
+  $('quit').textContent='Terminar';quitArm.on=false;
+}
+function pick(i){if(Q.mode==='practica'&&Q.lock[Q.i])return;Q.ans[Q.i]=i;if(Q.mode==='practica')Q.lock[Q.i]=true;drawQ()}
+$('qo').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){Q.i=+b.dataset.j;drawQ()}});
+$('prev').addEventListener('click',()=>{if(Q.i>0){Q.i--;drawQ()}});
+$('blank').addEventListener('click',()=>{Q.ans[Q.i]=null;if(Q.mode==='practica')Q.lock[Q.i]=true;drawQ()});
+const next=()=>{if(Q.i<Q.qs.length-1){Q.i++;drawQ();window.scrollTo(0,0)}else finish()};
+$('next').addEventListener('click',next);
+function quitArm(){if(quitArm.on){finish();return true}quitArm.on=true;$('quit').textContent='¿Seguro? Pulsa otra vez';return false}
+$('quit').addEventListener('click',quitArm);
+
+function finish(){
+  if(Q.done)return;Q.done=true;clearInterval(tick);
+  let ok=0,bad=0,bl=0;const now={};
+  Q.qs.forEach((q,i)=>{
+    const a=Q.ans[i],hit=a===q.a;S.seen[q.id]=1;
+    const t=now[q.m]||(now[q.m]={ok:0,n:0});t.n++;
+    if(q.m>=0){const h=S.tem[q.m]||(S.tem[q.m]=[]);h.push(hit?1:0);if(h.length>20)h.splice(0,h.length-20)}
+    if(hit){ok++;t.ok++;delete S.fails[q.id]}else{a===null?bl++:bad++;S.fails[q.id]=(S.fails[q.id]||0)+1}
+  });
+  const net=Math.max(0,ok-bad*Q.pen),note=Math.round(net/Q.qs.length*100)/10;
+  S.hist.unshift({d:new Date().toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}),m:Q.mode,n:Q.qs.length,ok,bad,bl,note});S.hist=S.hist.slice(0,30);save();
+  $('rNote').innerHTML=`${note.toLocaleString('es-ES')}<small>/10</small>`;
+  $('rMsg').textContent=note>=7?'¡Muy bien!':note>=5?'Aprobado, con margen de mejora':'Toca repasar';
+  $('rTally').innerHTML=`<span>${ok} aciertos</span><span>${bad} fallos</span><span>${bl} en blanco</span>${Q.pen?`<span>Netas ${net.toLocaleString('es-ES',{maximumFractionDigits:2})}</span>`:''}`;
+  $('progRes').innerHTML=progHTML();$('pendRes').innerHTML=pendHTML();$('rDiag').innerHTML=diagHTML(now);
+  $('rWeak').disabled=!weakTemas().length;$('again').disabled=!(bad+bl);
+  rf='todas';drawReview();show('res');
+}
+let rf='todas';
+function drawReview(){
+  const F={todas:'Todas',fallos:'Fallos y blancos',ok:'Aciertos'};
+  $('rFilt').innerHTML=Object.entries(F).map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${rf===k}">${v}</button>`).join('');
+  $('rList').innerHTML=Q.qs.map((q,i)=>{const a=Q.ans[i],s=a===null?'bl':a===q.a?'ok':'bad';
+    if(rf==='fallos'&&s==='ok'||rf==='ok'&&s!=='ok')return '';
+    return `<div class="rv"><div class="h"><span class="st ${s}">${i+1}</span><strong>${esc(q.q)}</strong></div>
+    <p class="mute">${esc(tname(q.m))} · ${esc(q.s)}${q.n?' · pregunta '+q.n:''}</p>${q.aut?`<p class="autb" style="margin:6px 0 0">Legislación autonómica: ${esc(q.aut)}</p>`:''}
+    <p><b style="color:var(--ok)">${L[q.a]}) ${esc(q.o[q.a])}</b></p>
+    ${s==='bad'?`<p style="color:var(--bad)">Tu respuesta: ${L[a]}) ${esc(q.o[a])}</p>`:s==='bl'?'<p class="mute">En blanco</p>':''}
+    ${q.e?`<p class="mute">${esc(q.e)}</p>`:''}</div>`}).join('')||'<p class="note">Nada con este filtro.</p>';
+}
+$('rFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rf=b.dataset.f;drawReview()}});
+$('again').addEventListener('click',()=>{const ids=new Set(Q.qs.filter((q,i)=>Q.ans[i]!==q.a).map(q=>q.id));start(all().filter(q=>ids.has(q.id)))});
+$('home').addEventListener('click',()=>show('inicio'));
+
+document.addEventListener('keydown',e=>{
+  if($('quiz').classList.contains('hide')||!Q||Q.done||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const m={a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3}[e.key.toLowerCase()];
+  if(m!==undefined&&m<Q.qs[Q.i].o.length){pick(m);e.preventDefault()}
+  else if(e.key==='Enter'&&!e.target.closest('button')){next();e.preventDefault()}
+  else if(e.key==='ArrowRight'&&Q.i<Q.qs.length-1){Q.i++;drawQ()}
+  else if(e.key==='ArrowLeft'&&Q.i>0){Q.i--;drawQ()}
+});
+
+function renderStats(){
+  const notes=S.hist.slice(0,10).map(h=>h.note);
+  $('kpis').innerHTML=[[S.hist.length,'tests hechos'],[notes.length?(notes.reduce((a,b)=>a+b,0)/notes.length).toLocaleString('es-ES',{maximumFractionDigits:1}):'—','nota media (últimos 10)'],[Object.keys(S.fails).length,'preguntas por repasar']]
+    .map(([v,l])=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('progStats').innerHTML=progHTML();$('pendStats').innerHTML=pendHTML();
+  $('sDiag').innerHTML=diagHTML(null)||'';$('sWeak').disabled=!weakTemas().length;
+  $('hist').innerHTML=S.hist.length?S.hist.map(h=>`<div class="h"><span>${esc(h.d)} · ${h.m==='simulacro'?'Simulacro':'Práctica'} · ${h.n} preg.</span><span class="note">${h.ok} ✓ ${h.bad} ✗ ${h.bl} ○</span><b>${h.note.toLocaleString('es-ES')}</b></div>`).join(''):'<p class="note">Aún no has hecho ningún test.</p>';
+}
+let rArm=false;
+$('reset').addEventListener('click',()=>{if(!rArm){rArm=true;$('reset').textContent='Pulsa otra vez para borrar';return}
+  rArm=false;$('reset').textContent='Borrar progreso';S.fails={};S.seen={};S.tem={};S.hist=[];save();renderStats();$('resetMsg').textContent='Progreso borrado (tus preguntas se mantienen).'});
+
+/* ---------- preguntas propias ---------- */
+const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function temaOf(name){
+  const d=name.match(/\d+/);if(d&&TN[+d[0]])return +d[0];
+  const n=nrm(name);if(/comun|legisla/.test(n))return 0;
+  const t=DB.temas.find(([k,tn])=>nrm(tn).includes(n)||n.includes(nrm(tn)));return t?t[0]:-1;
+}
+function parse(txt){
+  const out=[],errs=[];
+  txt.replace(/\r/g,'').split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).forEach((b,n)=>{
+    let m=-1,q=[],o=[],a=-1,e='';
+    b.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{let x;
+      if(x=l.match(/^(tema|bloque)\s*:\s*(.+)/i))m=temaOf(x[2].trim());
+      else if(x=l.match(/^(explicaci[oó]n|justificaci[oó]n)\s*:\s*(.*)/i))e=x[2].trim();
+      else if(x=l.match(/^\*?\s*([a-fA-F])[\)\.\-]\s*(.+)$/)){let s=x[2].trim();const c=l.startsWith('*')||/\*\s*$/.test(s);s=s.replace(/\s*\*\s*$/,'');if(c)a=o.length;o.push(s)}
+      else if(!o.length)q.push(l.replace(/^(p(regunta)?\s*[:\.]|\d+\s*[\.\-\)]+)\s*/i,''));
+      else if(e)e+=' '+l});
+    if(!q.length||o.length<2||a<0)errs.push(n+1);else out.push({id:'m'+Date.now().toString(36)+n,m,q:q.join(' '),o,a,e});
+  });
+  return{out,errs};
+}
+$('addQ').addEventListener('click',()=>{
+  const {out,errs}=parse($('imp').value),have=new Set(S.custom.map(c=>c.q));const nw=out.filter(q=>!have.has(q.q));
+  S.custom=S.custom.concat(nw);save();nw.forEach(q=>selT.add(q.m));
+  $('impMsg').textContent=`${nw.length} añadidas`+(out.length-nw.length?`, ${out.length-nw.length} repetidas`:'')+(errs.length?`. Revisa el bloque ${errs.join(', ')}: falta enunciado, opciones o el asterisco.`:'.');
+  $('impMsg').style.color=errs.length?'var(--bad)':'var(--ok)';if(!errs.length)$('imp').value='';renderMine();
+});
+$('copyQ').addEventListener('click',async()=>{
+  const txt=S.custom.map(c=>`Tema: ${(c.m??-1)>=0?c.m:''}\n${c.q}\n`+c.o.map((o,i)=>`${'abcdef'[i]}) ${o}${i===c.a?' *':''}`).join('\n')+(c.e?`\nExplicación: ${c.e}`:'')).join('\n\n');
+  try{await navigator.clipboard.writeText(txt);$('impMsg').textContent='Copiadas. Pégalas en Notas para guardarlas.'}catch(e){$('imp').value=txt;$('impMsg').textContent='Están en el cuadro de texto para que las copies.'}
+  $('impMsg').style.color='var(--ok)';
+});
+function renderMine(){
+  $('nMine').textContent=S.custom.length;
+  $('mine').innerHTML=S.custom.length?S.custom.map((c,i)=>`<div class="it"><span><b>${esc(tshort(c.m??-1))}</b> · ${esc(c.q)}</span><button class="ghost" data-d="${i}">Quitar</button></div>`).join(''):'<p class="note">Todavía no has añadido ninguna.</p>';
+}
+$('mine').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){S.custom.splice(+b.dataset.d,1);save();renderMine()}});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
