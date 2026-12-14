@@ -1,0 +1,35 @@
+name: TestOptico
+options:
+  bundleIdPrefix: io.github.kecogu
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  TestOptico:
+    type: application
+    platform: iOS
+    sources:
+      - path: TestOptico
+        excludes: ["www/**"]
+      - path: TestOptico/www
+        type: folder
+        buildPhase: resources
+    info:
+      path: TestOptico/Info.plist
+      properties:
+        CFBundleDisplayName: Test Óptico
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.kecogu.testoptico
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
